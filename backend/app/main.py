@@ -59,6 +59,8 @@ def health():
     try:
         import redis as redis_lib
 
+import utils.transport
+import utils.session
         redis_lib.from_url(settings.redis_url).ping()
         checks["redis"] = True
     except Exception:
